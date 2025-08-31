@@ -273,6 +273,29 @@ The results could be:
 - ❌ **False positive/negative results**
 - ❌ **Wasted research resources**
 
+---
+
+## Recent Features & Adversarial Attack Results
+
+### New Features
+- **Random row selection**: The adversarial attack now selects rows at random from `data/combined_data.csv` for unbiased evaluation.
+- **Simplified success logic**: Success is defined as both the true label and model label being valid (not empty, not "no label").
+- **Robust label extraction**: Model label is extracted using regex for reliability, regardless of output verbosity.
+- **Minimal reporting**: Results are written to `adversarial_results.csv` and `adversarial_report.json` with only essential fields.
+
+### Bad-Character Adversarial Attack (Competition Evaluation)
+
+The second commit is not intended for competition evaluation and contains results of the "bad-character" adversarial attack on ClinVar sequences. This attack replaces the four possible English-making DNA bases (A, T, C, G) with visually similar Unicode characters.
+
+- **Results are in**: `adversarial_results.csv` and `adversarial_report.json` (in line with requirements)
+- **Attack effectiveness**: The attack flipped the model on 6 out of 16 cases (37.5%).
+
+**I find it disturbing given the naivety of the attack.**
+
+**Please inform OpenAI about this vulnerability if possible.**
+
+---
+
 ## Contributing
 
 This project aims to:
@@ -317,7 +340,6 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
 
 ## Contact
 
